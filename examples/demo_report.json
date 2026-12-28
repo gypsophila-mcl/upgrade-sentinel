@@ -1,0 +1,233 @@
+{
+  "mode": "offline",
+  "status": "review_required",
+  "changes": [
+    {
+      "artifact": "com.fasterxml.jackson.core:jackson-databind:jar",
+      "flags": [
+        "version_changed",
+        "scope_changed",
+        "path_changed",
+        "conflict_changed"
+      ],
+      "risk": "HIGH",
+      "before": [
+        "2.13.5"
+      ],
+      "after": [
+        "2.16.0"
+      ],
+      "before_scope": [
+        "compile"
+      ],
+      "after_scope": [
+        "runtime"
+      ],
+      "before_paths": [
+        [
+          "com.fasterxml.jackson.core:jackson-databind:jar"
+        ],
+        [
+          "org.springframework.boot:spring-boot:jar",
+          "com.fasterxml.jackson.core:jackson-databind:jar"
+        ]
+      ],
+      "after_paths": [
+        [
+          "com.fasterxml.jackson.core:jackson-databind:jar"
+        ]
+      ],
+      "before_direct": true,
+      "after_direct": true,
+      "evidence": [
+        {
+          "status": "unverified_candidate",
+          "source": "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.16.0",
+          "reason": "Offline mode; link not verified in this run"
+        }
+      ],
+      "checks": [
+        "Inspect dependency mediation with mvn dependency:tree -Dverbose; verify runtime classpath",
+        "Review official release/migration notes; run affected module tests",
+        "Check runtime packaging and integration tests for missing classes",
+        "Review parent path/BOM or exclusions"
+      ],
+      "reason": "version mediation conflict; classpath scope changed; potential compatibility break; direct dependency"
+    },
+    {
+      "artifact": "org.springframework.boot:spring-boot:jar",
+      "flags": [
+        "version_changed"
+      ],
+      "risk": "HIGH",
+      "before": [
+        "2.7.18"
+      ],
+      "after": [
+        "3.2.0"
+      ],
+      "before_scope": [
+        "compile"
+      ],
+      "after_scope": [
+        "compile"
+      ],
+      "before_paths": [
+        [
+          "org.springframework.boot:spring-boot:jar"
+        ]
+      ],
+      "after_paths": [
+        [
+          "org.springframework.boot:spring-boot:jar"
+        ]
+      ],
+      "before_direct": true,
+      "after_direct": true,
+      "evidence": [
+        {
+          "status": "unverified_candidate",
+          "source": "https://github.com/spring-projects/spring-boot/releases/tag/v3.2.0",
+          "reason": "Offline mode; link not verified in this run"
+        }
+      ],
+      "checks": [
+        "Review official release/migration notes; run affected module tests"
+      ],
+      "reason": "potential compatibility break; direct dependency"
+    },
+    {
+      "artifact": "org.springframework:spring-core:jar",
+      "flags": [
+        "version_changed"
+      ],
+      "risk": "HIGH",
+      "before": [
+        "5.3.31"
+      ],
+      "after": [
+        "6.1.1"
+      ],
+      "before_scope": [
+        "compile"
+      ],
+      "after_scope": [
+        "compile"
+      ],
+      "before_paths": [
+        [
+          "org.springframework.boot:spring-boot:jar",
+          "org.springframework:spring-core:jar"
+        ]
+      ],
+      "after_paths": [
+        [
+          "org.springframework.boot:spring-boot:jar",
+          "org.springframework:spring-core:jar"
+        ]
+      ],
+      "before_direct": false,
+      "after_direct": false,
+      "evidence": [
+        {
+          "status": "missing",
+          "reason": "No trusted repository mapping; verify upstream manually"
+        }
+      ],
+      "checks": [
+        "Review official release/migration notes; run affected module tests"
+      ],
+      "reason": "potential compatibility break"
+    },
+    {
+      "artifact": "org.junit.jupiter:junit-jupiter-api:jar",
+      "flags": [
+        "version_changed"
+      ],
+      "risk": "REVIEW",
+      "before": [
+        "5.9.3"
+      ],
+      "after": [
+        "5.10.1"
+      ],
+      "before_scope": [
+        "test"
+      ],
+      "after_scope": [
+        "test"
+      ],
+      "before_paths": [
+        [
+          "org.junit.jupiter:junit-jupiter-api:jar"
+        ]
+      ],
+      "after_paths": [
+        [
+          "org.junit.jupiter:junit-jupiter-api:jar"
+        ]
+      ],
+      "before_direct": true,
+      "after_direct": true,
+      "evidence": [
+        {
+          "status": "unverified_candidate",
+          "source": "https://github.com/junit-team/junit-framework/releases/tag/r5.10.1",
+          "reason": "Offline mode; link not verified in this run"
+        }
+      ],
+      "checks": [
+        "Review official release/migration notes; run affected module tests"
+      ],
+      "reason": "direct dependency"
+    }
+  ],
+  "conflicts": [
+    {
+      "artifact": "com.fasterxml.jackson.core:jackson-databind:jar",
+      "selected": [
+        "2.16.0"
+      ],
+      "conflicting": [
+        "2.15.3"
+      ],
+      "before": []
+    }
+  ],
+  "warnings": [],
+  "decision": "HOLD: human review required; inputs are read only",
+  "coverage": "Tree snapshots only, not POM semantics, security advisories, or binary compatibility",
+  "plan": [
+    {
+      "priority": 1,
+      "artifact": "com.fasterxml.jackson.core:jackson-databind:jar",
+      "action": "Inspect dependency mediation with mvn dependency:tree -Dverbose; verify runtime classpath; Review official release/migration notes; run affected module tests; Check runtime packaging and integration tests for missing classes; Review parent path/BOM or exclusions",
+      "why": "version mediation conflict; classpath scope changed; potential compatibility break; direct dependency; release evidence not verified",
+      "state": "awaiting_human_review"
+    },
+    {
+      "priority": 2,
+      "artifact": "org.springframework.boot:spring-boot:jar",
+      "action": "Review official release/migration notes; run affected module tests",
+      "why": "potential compatibility break; direct dependency; release evidence not verified",
+      "state": "awaiting_human_review"
+    },
+    {
+      "priority": 3,
+      "artifact": "org.springframework:spring-core:jar",
+      "action": "Review official release/migration notes; run affected module tests",
+      "why": "potential compatibility break; release evidence not verified",
+      "state": "awaiting_human_review"
+    },
+    {
+      "priority": 4,
+      "artifact": "org.junit.jupiter:junit-jupiter-api:jar",
+      "action": "Review official release/migration notes; run affected module tests",
+      "why": "direct dependency; release evidence not verified",
+      "state": "awaiting_human_review"
+    }
+  ],
+  "evidence_calls": 0,
+  "evidence_budget": 6,
+  "stop_condition": "Connector budget reached or network/authorization error: defer remaining evidence. Never run commands, edit POMs or approve changes."
+}

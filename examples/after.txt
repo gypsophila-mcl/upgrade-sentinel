@@ -1,0 +1,6 @@
+[INFO] demo:inventory:jar:1.0
+[INFO] +- org.springframework.boot:spring-boot:jar:3.2.0:compile
+[INFO] |  +- org.springframework:spring-core:jar:6.1.1:compile
+[INFO] |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.15.3:compile - omitted for conflict with 2.16.0)
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.16.0:runtime
+[INFO] \- org.junit.jupiter:junit-jupiter-api:jar:5.10.1:test
